@@ -458,6 +458,83 @@
       "sold": 7,
       "tags": [],
       "id": "ej-vestido-muselina"
+    },
+    {
+      "name": "Malamente",
+      "categoryId": "recien-nacido",
+      "price": 88,
+      "salePrice": null,
+      "description": "niño y una casa",
+      "images": [
+        "vejoncnl2f05m5bc7lzf026c.jpg",
+        "xqw83js44ui5yje8u86da95r.jpg"
+      ],
+      "sizes": [
+        {
+          "s": "0-1m",
+          "stock": 1
+        },
+        {
+          "s": "1-3m",
+          "stock": 1
+        },
+        {
+          "s": "3-6m",
+          "stock": 2
+        },
+        {
+          "s": "6-9m",
+          "stock": 2
+        },
+        {
+          "s": "9-12m",
+          "stock": 2
+        },
+        {
+          "s": "12-18m",
+          "stock": 1
+        },
+        {
+          "s": "18-24m",
+          "stock": 1
+        },
+        {
+          "s": "Única",
+          "stock": 1
+        }
+      ],
+      "colors": [
+        "Blanco",
+        "Gris",
+        "Morado"
+      ],
+      "material": "Algodón orgánico",
+      "composition": "",
+      "care": "",
+      "sku": "",
+      "saleEnds": null,
+      "sold": 0,
+      "labels": [
+        "Grande"
+      ],
+      "season": "Primavera-verano",
+      "pack": true,
+      "packItems": "1 niño y 1 casa",
+      "careIcons": {
+        "wash": "30",
+        "dry": "air",
+        "iron": "low",
+        "bleach": "no"
+      },
+      "tags": [
+        "nuevo"
+      ],
+      "featured": false,
+      "hidden": false,
+      "createdAt": "2026-12-13T16:04:13.383Z",
+      "updatedAt": "2026-12-13T16:04:13.383Z",
+      "example": false,
+      "id": "i6bbsyuz0housnqc9owx"
     }
   ],
   "faq": [
