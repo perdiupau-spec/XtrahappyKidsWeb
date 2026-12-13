@@ -80,7 +80,16 @@
     },
     "vatPct": 21,
     "waChannel": "",
-    "whatsapp": "+34 608413897"
+    "whatsapp": "+34 608413897",
+    "look": {
+      "font": "clasica",
+      "radius": "recto",
+      "buttons": "",
+      "floatWa": true,
+      "floatIg": true,
+      "contactLabel": "",
+      "contactText": ""
+    }
   },
   "categories": [
     {
