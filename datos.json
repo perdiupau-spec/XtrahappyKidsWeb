@@ -89,6 +89,13 @@
       "floatIg": true,
       "contactLabel": "",
       "contactText": ""
+    },
+    "theme": {
+      "accent": "#6c5fa6",
+      "blush": "#d07a5b",
+      "bg": "#f6f4fa",
+      "surface": "#ffffff",
+      "ink": "#2a2638"
     }
   },
   "categories": [
