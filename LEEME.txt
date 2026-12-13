@@ -1,0 +1,31 @@
+TIENDA XTRAHAPPYKIDS - CÓMO PUBLICARLA GRATIS EN GITHUB PAGES
+
+1. Crea una cuenta gratis en https://github.com
+2. Arriba a la derecha pulsa "+" y "New repository".
+   - Nombre: tienda   (saldrá en la dirección)
+   - Marca "Public" y pulsa "Create repository".
+3. En la página del repositorio pulsa "uploading an existing file".
+4. Descomprime este zip y arrastra TODO su contenido
+   (index.html, datos.json y la carpeta fotos) a la ventana de GitHub.
+   Pulsa "Commit changes".
+5. Ve a Settings > Pages. En "Branch" elige "main" y "/ (root)" y pulsa Save.
+6. En 1-3 minutos tu tienda estará en:
+   https://TU-USUARIO.github.io/tienda/
+
+CÓMO CAMBIAR PRODUCTOS, PRECIOS Y TEXTOS
+- En GitHub abre datos.json y pulsa el lápiz (Edit). Cambia el texto entre comillas
+  y pulsa "Commit changes". Se actualiza en 1-2 minutos.
+- Cuidado con las comas y las comillas: si falla, la tienda no carga.
+  Pega el contenido en https://jsonlint.com para revisarlo.
+- Fotos: sube la foto a la carpeta "fotos" (Add file > Upload files) y pon
+  su nombre en el producto, por ejemplo "images": ["camiseta.jpg"]
+  (usa letras, números y guiones, sin espacios).
+
+DOMINIO PROPIO (opcional, unos 10 EUR al año)
+- Cómpralo en un registrador (Dondominio, Namecheap...) y en Settings > Pages
+  escribe tu dominio en "Custom domain". GitHub te indica los datos DNS.
+
+NOTAS
+- Los pedidos llegan por WhatsApp, como antes.
+- Esta versión es solo lectura: no tiene el botón "Editar tienda".
+- Tu WhatsApp está puesto como +34 608413897. Cámbialo en datos.json si no es correcto.

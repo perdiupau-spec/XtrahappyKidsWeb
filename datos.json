@@ -1,0 +1,491 @@
+{
+  "settings": {
+    "about": "Somos una pequeña tienda de Mallorca que esclaviza niños de África haciendo que cojan algodón o trabajen haciendo ropa",
+    "aboutTitle": "Sobre nosotros",
+    "bizAddress": "",
+    "contactAddress": "",
+    "contactHours": "",
+    "email": "perdiupau@gmail.com",
+    "facebook": "",
+    "freeFrom": 50,
+    "giftText": "Desde artículos de decoración hasta un gorrito!",
+    "giftThreshold": 35,
+    "giftWrapOn": true,
+    "giftWrapPrice": 1,
+    "heroEyebrow": "Ropa de bebé · 0 a 24 meses",
+    "heroText": "Bodies, pijamas y conjuntos en algodón orgánico y tejidos naturales. Elige talla y material, añade al carrito y envíanos el pedido por WhatsApp.",
+    "heroTitle": "Ropa suave para sus primeros meses",
+    "instagram": "",
+    "layout": {
+      "off": [],
+      "order": [
+        "edad-sec",
+        "ofertas-sec",
+        "mas-vendido-sec",
+        "destacados-sec",
+        "catalogo",
+        "tallas",
+        "opiniones",
+        "sobre",
+        "envios",
+        "contacto"
+      ],
+      "titles": {}
+    },
+    "legal": "",
+    "legalName": "",
+    "logo": "03390ed530730ff5c7e7bd461e442e35",
+    "name": "XtrahappyKids",
+    "nif": "",
+    "pay": {
+      "bizum": {
+        "on": true,
+        "phone": "608413897"
+      },
+      "card": {
+        "link": "",
+        "note": "",
+        "on": false
+      },
+      "cash": {
+        "on": false
+      },
+      "cod": {
+        "fee": 0,
+        "on": false
+      },
+      "paypal": {
+        "on": false,
+        "user": ""
+      },
+      "transfer": {
+        "holder": "",
+        "iban": "",
+        "on": false
+      }
+    },
+    "payment": "",
+    "pickup": "",
+    "pickupOn": true,
+    "returns": "No se admiten devoluciones, estoy muy ocupada trabajando",
+    "shipping": "",
+    "shippingCost": 4.95,
+    "slides": [],
+    "tagline": "Ropa de bebé",
+    "tiktok": "",
+    "vacation": {
+      "on": true,
+      "text": "Dolor de espalda",
+      "until": "2026-12-11"
+    },
+    "vatPct": 21,
+    "waChannel": "",
+    "whatsapp": "+34 608413897"
+  },
+  "categories": [
+    {
+      "name": "Accesorios",
+      "order": 3,
+      "parent": null,
+      "id": "accesorios"
+    },
+    {
+      "name": "Bebé 3-24 meses",
+      "order": 2,
+      "parent": null,
+      "id": "bebe"
+    },
+    {
+      "name": "Bodies",
+      "order": 1,
+      "parent": "recien-nacido",
+      "id": "bodies"
+    },
+    {
+      "name": "Conjuntos",
+      "order": 1,
+      "parent": "bebe",
+      "id": "conjuntos"
+    },
+    {
+      "name": "Gorros y patucos",
+      "order": 1,
+      "parent": "accesorios",
+      "id": "gorros"
+    },
+    {
+      "name": "Mantas y muselinas",
+      "order": 2,
+      "parent": "accesorios",
+      "id": "mantas"
+    },
+    {
+      "name": "Petos",
+      "order": 3,
+      "parent": "bebe",
+      "id": "petos"
+    },
+    {
+      "name": "Pijamas",
+      "order": 2,
+      "parent": "recien-nacido",
+      "id": "pijamas"
+    },
+    {
+      "name": "Recién nacido",
+      "order": 1,
+      "parent": null,
+      "id": "recien-nacido"
+    },
+    {
+      "name": "Vestidos",
+      "order": 2,
+      "parent": "bebe",
+      "id": "vestidos"
+    }
+  ],
+  "products": [
+    {
+      "care": "",
+      "categoryId": "accesorios",
+      "colors": [
+        "Negro",
+        "turquesa"
+      ],
+      "composition": "",
+      "createdAt": "2026-12-08T21:13:57.874Z",
+      "description": "",
+      "example": false,
+      "featured": true,
+      "hidden": false,
+      "images": [
+        "5c8c53abf3b44e4f03fcc22ca1f7d181"
+      ],
+      "material": "",
+      "name": "Tuku",
+      "price": 930,
+      "saleEnds": "2027-01-05",
+      "salePrice": 744,
+      "sizes": [
+        {
+          "s": "1-3m",
+          "stock": 3
+        },
+        {
+          "s": "18-24m",
+          "stock": 2
+        }
+      ],
+      "sku": "",
+      "tags": [],
+      "updatedAt": "2026-12-08T21:16:56.714Z",
+      "id": "2avbknr2egc3sfp2dl4i"
+    },
+    {
+      "care": "Lavar a mano con un trapo y se puede encerrar para mejor brillo",
+      "careIcons": {
+        "bleach": "no",
+        "dry": "no",
+        "iron": "no",
+        "wash": "hand"
+      },
+      "categoryId": "mantas",
+      "colors": [
+        "Gris brillante",
+        "negro brillante"
+      ],
+      "composition": "Aluminio, bombas, hélices, cristal",
+      "createdAt": "2026-12-10T21:48:25.659Z",
+      "description": "Avión bombardeo",
+      "example": false,
+      "featured": true,
+      "hidden": false,
+      "images": [
+        "af04339b95684b3e80653e03a7fee276",
+        "52349a7fab4a2d2f25a94db867dc3d12"
+      ],
+      "labels": [
+        "Caótico",
+        "navideño",
+        "volador"
+      ],
+      "material": "Aluminio",
+      "name": "Avión",
+      "pack": false,
+      "packItems": "",
+      "price": 20000,
+      "saleEnds": null,
+      "salePrice": null,
+      "season": "Navidad",
+      "sizes": [
+        {
+          "s": "Única",
+          "stock": 6
+        }
+      ],
+      "sku": "",
+      "sold": 0,
+      "tags": [
+        "nuevo"
+      ],
+      "updatedAt": "2026-12-10T21:48:57.405Z",
+      "id": "cgc91k3tyhhxtmiu2trq"
+    },
+    {
+      "care": "Lavar a 30 °C",
+      "categoryId": "bodies",
+      "colors": [
+        "Blanco roto",
+        "Gris perla"
+      ],
+      "composition": "100% algodón orgánico",
+      "createdAt": "2026-12-08T10:00:00Z",
+      "description": "Producto de ejemplo: cámbialo por uno tuyo o bórralo.\n\nBody cruzado con corchetes laterales, fácil de poner sin pasar por la cabeza.",
+      "example": true,
+      "featured": true,
+      "hidden": false,
+      "images": [],
+      "material": "Algodón orgánico",
+      "name": "Body manga larga canalé",
+      "price": 13.86,
+      "saleEnds": "2027-01-05",
+      "salePrice": 11.09,
+      "sizes": [
+        {
+          "s": "0-1m",
+          "stock": 4
+        },
+        {
+          "s": "1-3m",
+          "stock": 2
+        },
+        {
+          "s": "3-6m",
+          "stock": 5
+        }
+      ],
+      "sku": "",
+      "sold": 12,
+      "tags": [
+        "nuevo"
+      ],
+      "id": "ej-body-canale"
+    },
+    {
+      "care": "Lavar a 30 °C, planchar a temperatura baja",
+      "categoryId": "conjuntos",
+      "colors": [
+        "Arena"
+      ],
+      "composition": "55% lino, 45% algodón",
+      "createdAt": "2026-12-05T10:00:00Z",
+      "description": "Producto de ejemplo: cámbialo por uno tuyo o bórralo.",
+      "example": true,
+      "featured": false,
+      "hidden": false,
+      "images": [],
+      "material": "Lino",
+      "name": "Conjunto camisa y bombacho",
+      "price": 31.62,
+      "saleEnds": "2027-01-05",
+      "salePrice": 25.3,
+      "sizes": [
+        {
+          "s": "6-9m",
+          "stock": 2
+        },
+        {
+          "s": "9-12m",
+          "stock": 3
+        },
+        {
+          "s": "12-18m",
+          "stock": 1
+        }
+      ],
+      "sku": "",
+      "sold": 3,
+      "tags": [],
+      "id": "ej-conjunto-lino"
+    },
+    {
+      "care": "Lavar a mano en frío",
+      "categoryId": "gorros",
+      "colors": [
+        "Crudo"
+      ],
+      "composition": "100% lana merino",
+      "createdAt": "2026-12-02T10:00:00Z",
+      "description": "Producto de ejemplo: cámbialo por uno tuyo o bórralo.",
+      "example": true,
+      "featured": false,
+      "hidden": false,
+      "images": [],
+      "material": "Lana merino",
+      "name": "Gorro de punto merino",
+      "price": 14.88,
+      "saleEnds": "2027-01-05",
+      "salePrice": 11.9,
+      "sizes": [
+        {
+          "s": "0-1m",
+          "stock": 0
+        },
+        {
+          "s": "1-3m",
+          "stock": 0
+        }
+      ],
+      "sku": "",
+      "tags": [],
+      "id": "ej-gorro-merino"
+    },
+    {
+      "care": "Lavar a 40 °C",
+      "categoryId": "mantas",
+      "colors": [
+        "Blanco",
+        "Mostaza"
+      ],
+      "composition": "100% algodón orgánico",
+      "createdAt": "2026-12-01T10:00:00Z",
+      "description": "Producto de ejemplo: cámbialo por uno tuyo o bórralo.",
+      "example": true,
+      "featured": false,
+      "hidden": false,
+      "images": [],
+      "material": "Muselina",
+      "name": "Manta de muselina 120×120",
+      "price": 18.13,
+      "saleEnds": "2027-01-05",
+      "salePrice": 14.5,
+      "sizes": [
+        {
+          "s": "Única",
+          "stock": 6
+        }
+      ],
+      "sku": "",
+      "tags": [],
+      "id": "ej-manta-muselina"
+    },
+    {
+      "care": "Lavar a 30 °C, no usar secadora",
+      "categoryId": "pijamas",
+      "colors": [
+        "Azul niebla"
+      ],
+      "composition": "95% algodón, 5% elastano",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "description": "Producto de ejemplo: cámbialo por uno tuyo o bórralo.\n\nPijama entero con cremallera de dos direcciones.",
+      "example": true,
+      "featured": true,
+      "hidden": false,
+      "images": [],
+      "material": "Punto",
+      "name": "Pijama con pies estrellas",
+      "price": 20.92,
+      "saleEnds": "2027-01-05",
+      "salePrice": 16.74,
+      "sizes": [
+        {
+          "s": "1-3m",
+          "stock": 3
+        },
+        {
+          "s": "3-6m",
+          "stock": 0
+        },
+        {
+          "s": "6-9m",
+          "stock": 2
+        }
+      ],
+      "sku": "",
+      "tags": [],
+      "id": "ej-pijama-estrellas"
+    },
+    {
+      "care": "Lavar a 30 °C",
+      "categoryId": "vestidos",
+      "colors": [
+        "Rosa empolvado",
+        "Salvia"
+      ],
+      "composition": "100% algodón",
+      "createdAt": "2026-12-04T10:00:00Z",
+      "description": "Producto de ejemplo: cámbialo por uno tuyo o bórralo.",
+      "example": true,
+      "featured": true,
+      "hidden": false,
+      "images": [],
+      "material": "Muselina",
+      "name": "Vestido de muselina",
+      "price": 25.95,
+      "saleEnds": "2027-01-05",
+      "salePrice": 20.76,
+      "sizes": [
+        {
+          "s": "9-12m",
+          "stock": 2
+        },
+        {
+          "s": "12-18m",
+          "stock": 2
+        },
+        {
+          "s": "18-24m",
+          "stock": 1
+        }
+      ],
+      "sku": "",
+      "sold": 7,
+      "tags": [],
+      "id": "ej-vestido-muselina"
+    }
+  ],
+  "faq": [
+    {
+      "a": "Añade las prendas al carrito, rellena tus datos y pulsa «Enviar pedido por WhatsApp». Te confirmamos stock y te pasamos los datos de pago.",
+      "order": 1,
+      "q": "¿Cómo hago un pedido?",
+      "id": "f1"
+    },
+    {
+      "a": "Mira la guía de tallas: fíjate sobre todo en la altura del bebé. Si está entre dos tallas, elige la mayor.",
+      "order": 2,
+      "q": "¿Qué talla elijo?",
+      "id": "f2"
+    },
+    {
+      "a": "Sí. Edita esta respuesta con tus condiciones de cambio.",
+      "order": 3,
+      "q": "¿Puedo cambiar una talla?",
+      "id": "f3"
+    }
+  ],
+  "codes": [
+    {
+      "active": true,
+      "code": "XTRAHAPPYNAVIDAD",
+      "ends": "2027-01-05",
+      "min": 35,
+      "showInBar": true,
+      "type": "pct",
+      "value": 10,
+      "id": "6umpc6emzw5vqr424x50"
+    },
+    {
+      "active": false,
+      "code": "BIENVENIDA10",
+      "ends": null,
+      "min": 0,
+      "showInBar": true,
+      "type": "pct",
+      "value": 10,
+      "id": "bienvenida"
+    }
+  ],
+  "reviews": [],
+  "pages": []
+}
