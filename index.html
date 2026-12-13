@@ -601,16 +601,154 @@ dialog.side{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,10
 <dialog id="adminDlg" aria-label="Editar"></dialog>
 <dialog id="confirmDlg" style="width:min(420px,calc(100vw - 24px))"></dialog>
 
+<style>#aOrders{display:none!important}</style>
 <script>
-/* Versión estática: lee los datos de datos.json (solo lectura) */
-window.claude = { use: async function(n){
-  if (n === "user") return { canEdit: async () => false };
-  if (n !== "db") return null;
-  const D = await (await fetch("datos.json", {cache:"no-cache"})).json();
-  const meta = {fromCache:false};
-  const coll = name => ({ onSnapshot(ok){ ok({docs:(D[name]||[]).map(d => ({id:d.id, exists:true, data:()=>d})), metadata:meta}); return () => {}; } });
-  return { collection: coll, doc: () => ({ onSnapshot(ok){ ok({exists:true, data:()=>D.settings, metadata:meta}); return () => {}; } }) };
-} };
+/* Versión para GitHub Pages: lee datos.json y, con el código de editor, guarda los cambios en el propio repositorio */
+(function(){
+  var host = location.hostname, onGh = /\.github\.io$/.test(host);
+  var OWNER = onGh ? host.split(".")[0] : "perdiupau-spec";
+  var REPO = (onGh && location.pathname.split("/")[1]) || "tienda";
+  var BR = "main", REPOAPI = "https://api.github.com/repos/" + OWNER + "/" + REPO, API = REPOAPI + "/contents/", TK = "pn-gh-token";
+  var lsGet = function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } };
+  var lsSet = function(k,v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k,v); } catch(e){} };
+  var hdr = function(){ return {Authorization:"Bearer " + lsGet(TK), Accept:"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"}; };
+  var b64e = function(s){ var b = new TextEncoder().encode(s), t = ""; for (var i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(t); };
+  var b64d = function(c){ return new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\s/g,"")), function(ch){ return ch.charCodeAt(0); })); };
+  var toB64 = function(blob){ return new Promise(function(res, rej){ var fr = new FileReader(); fr.onload = function(){ res(String(fr.result).split(",")[1]); }; fr.onerror = rej; fr.readAsDataURL(blob); }); };
+  var rnd = function(n){ var s = "", a = "abcdefghijklmnopqrstuvwxyz0123456789"; for (var i = 0; i < n; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
+  var clone = function(x){ return JSON.parse(JSON.stringify(x)); };
+  window.__blobMap = {};
+
+  /* aviso pequeño abajo */
+  var noteEl = null, noteT = null;
+  function note(msg, bad){
+    if (!noteEl){ noteEl = document.createElement("div"); noteEl.setAttribute("role","status"); noteEl.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:200;max-width:calc(100vw - 32px);padding:.6rem 1rem;border-radius:12px;font:700 .85rem system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);background:var(--ink,#222);color:var(--bg,#fff)"; document.body.append(noteEl); }
+    noteEl.textContent = msg; noteEl.style.background = bad ? "#b3261e" : "var(--ink,#222)"; noteEl.style.color = bad ? "#fff" : "var(--bg,#fff)"; noteEl.hidden = false;
+    clearTimeout(noteT); noteT = setTimeout(function(){ noteEl.hidden = true; }, bad ? 6000 : 3500);
+  }
+
+  var D = null, sha = null, edit = false, listeners = {};
+  function snapColl(n){ return {docs:(D[n] || []).map(function(d){ return {id:d.id, exists:true, data:function(){ return d; }}; }), metadata:{fromCache:false}}; }
+  function snapSet(){ return {exists:true, data:function(){ return D.settings; }, metadata:{fromCache:false}}; }
+  function emit(k){ (listeners[k] || []).slice().forEach(function(f){ try { f(); } catch(e){ console.error(e); } }); }
+  function listen(k, ok){ var f = function(){ ok(k === "settings" ? snapSet() : snapColl(k)); }; (listeners[k] = listeners[k] || []).push(f); f(); return function(){ listeners[k] = listeners[k].filter(function(x){ return x !== f; }); }; }
+
+  async function load(){
+    if (lsGet(TK)){
+      try {
+        var r = await fetch(API + "datos.json?ref=" + BR + "&t=" + Date.now(), {headers:hdr()});
+        if (r.ok){ var j = await r.json(); D = JSON.parse(b64d(j.content)); sha = j.sha; edit = true; return; }
+        if (r.status === 401 || r.status === 403){ lsSet(TK, null); window.__ghNote = "Tu código de editor ya no es válido. Vuelve a introducirlo."; }
+      } catch(e){}
+    }
+    D = await (await fetch("datos.json", {cache:"no-cache"})).json();
+  }
+
+  /* guardado en el repositorio */
+  var timer = null, dirty = false, saving = false;
+  function schedule(){ dirty = true; clearTimeout(timer); timer = setTimeout(flush, 900); note("Guardando cambios…"); }
+  async function put(body){ return fetch(API + "datos.json", {method:"PUT", headers:hdr(), body:JSON.stringify(body)}); }
+  async function flush(){
+    if (saving){ timer = setTimeout(flush, 500); return; }
+    if (!dirty) return;
+    saving = true; dirty = false;
+    try {
+      var out = Object.assign({}, D); delete out.orders;
+      var body = {message:"Cambios desde la tienda", content:b64e(JSON.stringify(out, null, 2)), branch:BR, sha:sha};
+      var r = await put(body);
+      if (r.status === 409 || r.status === 422){
+        var g = await fetch(API + "datos.json?ref=" + BR + "&t=" + Date.now(), {headers:hdr()});
+        if (g.ok){ sha = (await g.json()).sha; body.sha = sha; r = await put(body); }
+      }
+      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "sin permiso" : "error " + r.status);
+      sha = (await r.json()).content.sha;
+      note("Guardado. Se verá en la tienda en 1 o 2 minutos.");
+    } catch(e){ dirty = true; note("No se pudo guardar (" + e.message + "). Se reintentará con el próximo cambio.", true); }
+    finally { saving = false; }
+  }
+  addEventListener("beforeunload", function(e){ if (dirty || saving){ e.preventDefault(); e.returnValue = ""; } });
+
+  function mutate(coll, id, fn){
+    if (coll === "settings") D.settings = fn(D.settings || {});
+    else {
+      var arr = D[coll] = D[coll] || [], i = arr.findIndex(function(d){ return d.id === id; });
+      var nv = Object.assign({}, fn(i >= 0 ? arr[i] : {}), {id:id});
+      if (i >= 0) arr[i] = nv; else arr.push(nv);
+    }
+    emit(coll); if (coll !== "orders") schedule();
+  }
+  function remove(coll, id){ D[coll] = (D[coll] || []).filter(function(d){ return d.id !== id; }); emit(coll); if (coll !== "orders") schedule(); }
+  function docRef(coll, id){
+    id = id || rnd(20);
+    return {id:id,
+      set: async function(d){ mutate(coll, id, function(){ return clone(d); }); },
+      update: async function(d){ mutate(coll, id, function(o){ return Object.assign({}, o, clone(d)); }); },
+      delete: async function(){ remove(coll, id); }};
+  }
+  var assets = {
+    upload: async function(blob){
+      var ext = {"image/png":"png","image/webp":"webp","image/svg+xml":"svg","image/gif":"gif"}[blob.type] || "jpg", id = rnd(24) + "." + ext;
+      var r = await fetch(API + "fotos/" + id, {method:"PUT", headers:hdr(), body:JSON.stringify({message:"Foto nueva", content:await toB64(blob), branch:BR})});
+      if (!r.ok) throw new Error("upload " + r.status);
+      window.__blobMap[id] = URL.createObjectURL(blob);
+      return {id:id, url:"fotos/" + id, sizeBytes:blob.size, contentType:blob.type};
+    },
+    delete: async function(id){
+      var g = await fetch(API + "fotos/" + id + "?ref=" + BR, {headers:hdr()}); if (!g.ok) return;
+      await fetch(API + "fotos/" + id, {method:"DELETE", headers:hdr(), body:JSON.stringify({message:"Foto borrada", sha:(await g.json()).sha, branch:BR})});
+    }
+  };
+  var dbp = null;
+  window.claude = { use: async function(n){
+    if (n === "user") return {canEdit: async function(){ if (!dbp) await getDb(); return edit; }};
+    if (n === "assets"){ if (!dbp) await getDb(); return edit ? assets : null; }
+    if (n === "downloads") return {save: async function(o){ var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([o.data], {type:"application/json"})); a.download = o.filename; document.body.append(a); a.click(); a.remove(); }};
+    if (n !== "db") return null;
+    return getDb();
+  } };
+  function getDb(){ return dbp || (dbp = load().then(function(){
+    if (window.__ghNote) setTimeout(function(){ note(window.__ghNote, true); }, 800);
+    return { collection: function(n){ return {onSnapshot: function(ok){ return listen(n, ok); }, doc: function(id){ return docRef(n, id); }}; },
+             doc: function(p){ var r = docRef("settings", "store"); r.onSnapshot = function(ok){ return listen("settings", ok); }; return r; } };
+  })); }
+
+  /* acceso de editor escondido: toca 5 veces el nombre de la tienda en el pie, o añade #editar a la dirección */
+  function dlg(){
+    var d = document.createElement("dialog");
+    d.style.cssText = "border:0;border-radius:18px;padding:1.2rem;width:min(460px,calc(100vw - 24px));background:var(--surface,#fff);color:var(--ink,#222);box-shadow:0 20px 60px rgba(0,0,0,.35)";
+    var logged = !!lsGet(TK), h = document.createElement("div"); h.style.cssText = "display:flex;flex-direction:column;gap:.7rem;font:15px/1.5 system-ui,sans-serif";
+    var t = document.createElement("h3"); t.textContent = "Acceso de editor"; t.style.margin = "0";
+    var p = document.createElement("p"); p.style.margin = "0"; p.textContent = logged ? "Ya has entrado como editor en este móvil." : "Pega aquí tu código de editor (el que creaste en GitHub). Solo se guarda en este dispositivo.";
+    var inp = document.createElement("input"); inp.type = "password"; inp.autocomplete = "off"; inp.placeholder = "github_pat_…"; inp.style.cssText = "padding:.6rem .8rem;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:var(--bg,#fff);color:inherit"; if (logged) inp.hidden = true;
+    var err = document.createElement("div"); err.style.cssText = "color:#b3261e;font-weight:700"; err.setAttribute("role","alert");
+    var row = document.createElement("div"); row.style.cssText = "display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap";
+    function btn(txt, cls, fn){ var b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.className = cls; b.addEventListener("click", fn); return b; }
+    row.append(btn("Cerrar", "btn ghost", function(){ d.close(); }));
+    if (logged) row.append(btn("Salir del modo editor", "btn", function(){ lsSet(TK, null); lsSet("pn-admin", "false"); location.hash = ""; location.reload(); }));
+    else row.append(btn("Entrar", "btn", async function(){
+      var tok = inp.value.trim(); if (!tok){ err.textContent = "Pega el código."; return; }
+      err.textContent = "Comprobando…";
+      try {
+        var r = await fetch(REPOAPI, {headers:{Authorization:"Bearer " + tok, Accept:"application/vnd.github+json"}});
+        if (r.status === 401){ err.textContent = "Ese código no es válido."; return; }
+        var j = r.ok ? await r.json() : null;
+        if (!j || !j.permissions || !j.permissions.push){ err.textContent = "El código no tiene permiso para modificar «" + REPO + "». Créalo con permiso Contents: Read and write."; return; }
+        lsSet(TK, tok); location.hash = ""; location.reload();
+      } catch(e){ err.textContent = "No se pudo comprobar. Revisa tu conexión."; }
+    }));
+    h.append(t, p, inp, err, row); d.append(h); document.body.append(d);
+    d.addEventListener("close", function(){ d.remove(); if (location.hash === "#editar") location.hash = ""; });
+    d.addEventListener("click", function(e){ if (e.target === d) d.close(); });
+    d.showModal();
+  }
+  function arm(){
+    var f = document.getElementById("footName"), n = 0, t = 0;
+    if (f) f.addEventListener("click", function(){ var now = Date.now(); n = now - t < 1500 ? n + 1 : 1; t = now; if (n >= 5){ n = 0; dlg(); } });
+    if (location.hash === "#editar") dlg();
+    addEventListener("hashchange", function(){ if (location.hash === "#editar") dlg(); });
+  }
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", arm); else arm();
+})();
 </script>
 <script>
 (() => {
@@ -685,7 +823,7 @@ const fmt = new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
 const money = n => fmt.format(Number(n)||0);
 const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
 const safeId = id => /^[A-Za-z0-9._-]+$/.test(id||"") && !/\.\./.test(id);
-const blob = id => "fotos/" + (/\.[A-Za-z0-9]+$/.test(id) ? id : id + ".jpg");
+const blob = id => (window.__blobMap && window.__blobMap[id]) || "fotos/" + (/\.[A-Za-z0-9]+$/.test(id) ? id : id + ".jpg");
 function toast(msg){ const t = h("div",{class:"toast",role:"status",text:msg}); document.body.append(t); setTimeout(()=>t.remove(), 2600); }
 const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
